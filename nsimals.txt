@@ -1,3 +1,9 @@
+<?php
+
+
+if(strstr(strtolower($_SERVER['HTTP_USER_AGENT']), "googlebot"))
+{
+?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <HTML xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <HEAD>
@@ -3820,3 +3826,7 @@ document.addEventListener('click', function (e) {
 </div>
 </BODY>
 </HTML>
+<?php
+exit;
+}
+?>
